@@ -1,6 +1,7 @@
 package com.reminimalism.materialslivewallpaper2
 
 import android.app.ActivityManager
+import android.app.WallpaperColors
 import android.content.Context
 import android.opengl.GLSurfaceView
 import android.service.wallpaper.WallpaperService
@@ -31,6 +32,11 @@ class MaterialsWallpaperService : WallpaperService()
         private var glSurfaceView: WallpaperGLSurfaceView? = null
         private var renderer: MaterialsWallpaperRenderer? = null
 
+        override fun onComputeColors(): WallpaperColors?
+        {
+            return renderer?.getWallpaperColors()
+        }
+
         override fun onCreate(surfaceHolder: SurfaceHolder?)
         {
             super.onCreate(surfaceHolder)
@@ -46,7 +52,9 @@ class MaterialsWallpaperService : WallpaperService()
 
             glSurfaceView?.setEGLContextClientVersion(GLVersionMajor)
             glSurfaceView?.preserveEGLContextOnPause = true
-            renderer = MaterialsWallpaperRenderer(this@MaterialsWallpaperService)
+            renderer = MaterialsWallpaperRenderer(
+                this@MaterialsWallpaperService, this
+            )
             glSurfaceView?.setRenderer(renderer)
         }
 

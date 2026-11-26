@@ -55,6 +55,9 @@ val MATERIAL_OPTIONS = mapOf(
 )
 const val MATERIAL_DEFAULT = MATERIAL_OPTION_DEFAULT
 
+const val DARK_TEXT_SUPPORT = "dark_text_support"
+const val DARK_TEXT_SUPPORT_DEFAULT = false
+
 const val ROTATION_RATE = "rotation_rate"
 const val ROTATION_RATE_OPTION_NORMAL = "normal"
 const val ROTATION_RATE_OPTION_UI = "ui"
@@ -140,6 +143,15 @@ fun SettingsActivityView(modifier: Modifier = Modifier, context: Context? = null
                     EXPOSURE_DEFAULT,
                     0f, 2f,
                     101
+                )
+
+                SettingsToggleView(
+                    preferences, DARK_TEXT_SUPPORT,
+                    "Launcher Dark Text",
+                    "Signals the launcher to use dark text for labels and status bar."
+                            + " Works on Android 12+ only",
+                    "Does not signal the launcher to use dark text.",
+                    DARK_TEXT_SUPPORT_DEFAULT
                 )
 
                 SettingsHeaderView("Performance")

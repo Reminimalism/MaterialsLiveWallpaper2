@@ -1,14 +1,17 @@
 package com.reminimalism.materialslivewallpaper2
 
+import android.app.WallpaperColors
 import android.content.Context
 import android.opengl.GLSurfaceView
+import android.service.wallpaper.WallpaperService
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 
-class MaterialsWallpaperRenderer(context: Context) : GLSurfaceView.Renderer
+class MaterialsWallpaperRenderer(context: Context, engine: WallpaperService.Engine) : GLSurfaceView.Renderer
 {
     private val componentContainer = ComponentContainer(listOf(
         PreferencesComponent(context),
+        WallpaperColorComponent(engine),
         SensorsComponent(context),
         MeshComponent(),
         RendererComponent()
@@ -26,6 +29,11 @@ class MaterialsWallpaperRenderer(context: Context) : GLSurfaceView.Renderer
         GL.glBlendFunc(GL.GL_ONE, GL.GL_ONE)
 
         componentContainer.start()
+    }
+
+    fun getWallpaperColors(): WallpaperColors?
+    {
+        return componentContainer.getComponent<WallpaperColorComponent>()?.getWallpaperColors()
     }
 
     fun onPause()
