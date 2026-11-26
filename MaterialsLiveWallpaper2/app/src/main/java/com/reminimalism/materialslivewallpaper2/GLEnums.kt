@@ -1,6 +1,7 @@
 package com.reminimalism.materialslivewallpaper2
 
 import android.graphics.Bitmap
+import android.os.Build
 
 enum class GLFilter
 {
@@ -121,6 +122,13 @@ fun GLFormat.toBitmapConfig(): Bitmap.Config?
         GLFormat.RG8_UNORM -> null
         GLFormat.RG16_SFLOAT -> null
         GLFormat.RGBA8_UNORM -> Bitmap.Config.ARGB_8888
-        GLFormat.RGBA16_SFLOAT -> Bitmap.Config.RGBA_F16
+        GLFormat.RGBA16_SFLOAT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        {
+            Bitmap.Config.RGBA_F16
+        }
+        else
+        {
+            null
+        }
     }
 }
